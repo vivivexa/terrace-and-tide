@@ -40,7 +40,7 @@ export const BED_RECTS = (() => {
 
 export const GREENHOUSE = { cx: 972, baseY: 184, radius: 92 };
 export const HIVE_POSITION = { x: 1232, y: 352 };
-export const COMPOST_POSITION = { x: 84, y: 566 };
+export const COMPOST_POSITION = { x: 84, y: 560 };
 export const RESERVOIR_POSITION = { x: 34, y: 96, w: 58, h: 64 };
 
 export function bedRectAtPoint(x, y) {
@@ -327,10 +327,15 @@ export function drawCompostHeap(ctx, state, timeSeconds) {
     ctx.quadraticCurveTo(-8 + i * 16 + sway, -32, -8 + i * 16, -40);
     ctx.stroke();
   }
+  // Sign pill on the front of the heap, clear of the dock below.
+  ctx.fillStyle = 'rgba(58,44,28,0.92)';
+  ctx.beginPath();
+  ctx.roundRect(-37, 10, 74, 16, 7);
+  ctx.fill();
   ctx.fillStyle = '#fff6e3';
   ctx.font = 'bold 11px system-ui, sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('COMPOST', 0, 32);
+  ctx.fillText('COMPOST', 0, 22);
   ctx.restore();
 }
 
@@ -404,19 +409,24 @@ export function drawSingleBed(ctx, bed, rect, palette, timeSeconds, state) {
   const fillHeight = 24 * bed.moisture;
   ctx.fillRect(gaugeX, gaugeY + 24 - fillHeight, 8, fillHeight);
 
-  // Stage label chip so growth stages read at a glance.
+  // Stage label chip so growth stages read at a glance. It sits on the
+  // stone strip ABOVE the bed frame, where bees at flower height, the
+  // boat order bubble and the gardener can never cover it.
   if (bed.cropId) {
     const stage = stageForProgress(bed.progress);
     const label = stage === 'ripe' ? 'RIPE!' : stage.toUpperCase();
     ctx.font = 'bold 11px system-ui, sans-serif';
     const width = ctx.measureText(label).width + 12;
-    ctx.fillStyle = stage === 'ripe' ? '#ffd23c' : 'rgba(255,252,244,0.88)';
+    ctx.fillStyle = stage === 'ripe' ? '#ffd23c' : 'rgba(255,252,244,0.94)';
     ctx.beginPath();
-    ctx.roundRect(rect.x + 6, rect.y + 6, width, 17, 6);
+    ctx.roundRect(rect.x + 6, rect.y - 16, width, 15, 6);
     ctx.fill();
+    ctx.strokeStyle = 'rgba(90,70,50,0.55)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
     ctx.fillStyle = '#3a2c1c';
     ctx.textAlign = 'left';
-    ctx.fillText(label, rect.x + 12, rect.y + 19);
+    ctx.fillText(label, rect.x + 12, rect.y - 4);
   }
 
   // Highlight ring when this bed is the gardener's current target.
@@ -424,7 +434,7 @@ export function drawSingleBed(ctx, bed, rect, palette, timeSeconds, state) {
     ctx.strokeStyle = '#fff3a0';
     ctx.lineWidth = 4;
     ctx.beginPath();
-    ctx.roundRect(rect.x - 7, rect.y - 7, rect.w + 14, rect.h + 16, 12);
+    ctx.roundRect(rect.x - 7, rect.y - 21, rect.w + 14, rect.h + 30, 12);
     ctx.stroke();
   }
 }
