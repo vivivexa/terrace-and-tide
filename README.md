@@ -1,9 +1,15 @@
 # Terrace & Tide — The Cliffside Garden
 
+[![make.fun bounty](https://make.fun/badge/best-gardening-game-20261201-2200.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200)
+[![rank](https://make.fun/badge/best-gardening-game-20261201-2200/vivivexa/terrace-and-tide/rank.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200)
+[![reward](https://make.fun/badge/best-gardening-game-20261201-2200/vivivexa/terrace-and-tide/reward.svg)](https://make.fun/bounty/best-gardening-game-20261201-2200)
+
 A 28-day gardening year on three stone terraces above the sea. Plant six
 original crops, keep the soil dark with water, let the bees pollinate the
 flowering beds, sell your harvest at the market boat, and earn your stars
-at the Solstice Feast.
+at the Solstice Feast. This entry was built for the
+[best-gardening-game-20261201-2200 bounty](https://make.fun/bounty/best-gardening-game-20261201-2200)
+on make.fun.
 
 ## How to play
 
